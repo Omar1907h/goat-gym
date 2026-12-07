@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>GOAT GYM</title>
+<meta name="claude:search" content="نظام لإدارة اشتراكات الجيم: تسجيل الأعضاء، الباقات، تجديد الاشتراك، تسجيل الحضور، ومتابعة المدفوعات والاشتراكات اللي قربت تنتهي. يشبه برامج إدارة الأعضاء للنوادي الرياضية. التصميم هادئ بألوان كحلي وذهبي ويدعم الوضع الداكن.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#f2f1ec;--surface:#fff;--ink:#17202b;--muted:#64707d;--line:#dcdad2;--primary:#1f3a5f;--on-primary:#fff;--accent:#c98a00;--ok:#1d7a4d;--warn:#b86e00;--bad:#b3261e;--okbg:#e2f2ea;--warnbg:#fbeed2;--badbg:#f9e0de;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161d;--surface:#19212b;--ink:#e9edf2;--muted:#93a0ae;--line:#2b3644;--primary:#7aa2d6;--on-primary:#0c1620;--accent:#e8b53a;--ok:#5bd196;--warn:#f0b04a;--bad:#ff8a80;--okbg:#17332a;--warnbg:#3a2d12;--badbg:#3b1f1d}}
+:root[data-theme="dark"]{--bg:#10161d;--surface:#19212b;--ink:#e9edf2;--muted:#93a0ae;--line:#2b3644;--primary:#7aa2d6;--on-primary:#0c1620;--accent:#e8b53a;--ok:#5bd196;--warn:#f0b04a;--bad:#ff8a80;--okbg:#17332a;--warnbg:#3a2d12;--badbg:#3b1f1d}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;min-height:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--primary);z-index:10}
+header{background:var(--primary);color:var(--on-primary);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar{max-width:980px;margin:auto;padding:14px 16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:1.25rem;margin:0;font-weight:700}
+nav{max-width:980px;margin:auto;display:flex;gap:2px;overflow-x:auto;padding:8px 8px 0}
+nav button{background:none;border:0;color:var(--on-primary);opacity:.7;font:inherit;padding:8px 14px;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{opacity:1;background:var(--bg);color:var(--ink);font-weight:700}
+main{max-width:980px;margin:auto;padding:18px 16px 60px}
+h2{font-size:1.1rem;margin:22px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stat b{display:block;font-size:1.9rem;line-height:1.2}
+.stat span{color:var(--muted);font-size:.9rem}
+.stat.hot{border-color:var(--accent);border-width:2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row:last-child{border-bottom:0}
+.grow{flex:1;min-width:150px}
+.sub{color:var(--muted);font-size:.88rem}
+.tag{font-size:.8rem;padding:2px 10px;border-radius:99px;white-space:nowrap}
+.active{background:var(--okbg);color:var(--ok)}.soon{background:var(--warnbg);color:var(--warn)}.expired{background:var(--badbg);color:var(--bad)}
+button.b,a.b{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
+button.b:hover{border-color:var(--primary)}
+button.p{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+button.d{color:var(--bad)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+label{display:block;font-size:.9rem;margin:10px 0 4px;color:var(--muted)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:1;min-width:180px}.tools select{width:auto}
+dialog{border:0;border-radius:12px;padding:20px;width:min(440px,94vw);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.acts{display:flex;gap:8px;margin-top:16px;justify-content:flex-start}
+.empty{padding:28px 16px;text-align:center;color:var(--muted)}
+.inline{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:20;font-size:.92rem}
+@media(max-width:560px){.inline{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:no-preference){.toast{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translate(-50%,8px)}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar"><h1>🏋️ إدارة اشتراكات الجيم</h1><span class="sub" id="today" style="color:inherit;opacity:.8"></span><span id="who" style="display:flex;gap:8px;align-items:center"></span></div>
+  <nav role="tablist" id="nav"></nav>
+</header>
+<main id="main"></main>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+<script>
+const TABS=[["home","الرئيسية"],["members","الأعضاء"],["att","الحضور"],["plans","الباقات"],["pay","المدفوعات"],["users","المستخدمين"]];
+const ALLOWED={mgr:["home","members","att","plans","pay","users"],emp:["home","members","att"]};
+let role=null,auth=null;
+try{auth=JSON.parse(localStorage.getItem("gym-auth"));role=sessionStorage.getItem("gym-role");if(!auth||!ALLOWED[role])role=null}catch(e){role=null}
+let db={plans:[{id:"p1",name:"شهري",days:30,price:400},{id:"p2",name:"3 شهور",days:90,price:1000},{id:"p3",name:"سنوي",days:365,price:3200}],members:[],checkins:[],payments:[]};
+let tab="home",q="",flt="all",pendingDel=null;
+try{const r=localStorage.getItem("gym-db");if(r)db=JSON.parse(r)}catch(e){}
+const save=()=>{try{localStorage.setItem("gym-db",JSON.stringify(db))}catch(e){}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=()=>iso(new Date());
+const addDays=(s,n)=>{const d=new Date(s+"T00:00:00");d.setDate(d.getDate()+n);return iso(d)};
+const diff=s=>Math.round((new Date(s+"T00:00:00")-new Date(today()+"T00:00:00"))/864e5);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const plan=id=>db.plans.find(p=>p.id===id)||{name:"باقة محذوفة",days:30,price:0};
+const status=m=>{const d=diff(m.end);return d<0?"expired":d<=7?"soon":"active"};
+const sLabel={active:"نشط",soon:"قارب على الانتهاء",expired:"منتهي"};
+const money=n=>Number(n).toLocaleString("en-US")+" ج.م";
+function toast(t){const e=document.createElement("div");e.className="toast";e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2200)}
+
+function renderNav(){$("#nav").innerHTML=TABS.filter(([k])=>ALLOWED[role].includes(k)).map(([k,l])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${l}</button>`).join("");$("#today").textContent=new Date().toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long"});$("#who").innerHTML=`<span style="opacity:.85;font-size:.9rem">${role==="mgr"?"مدير":"موظف"}</span><button class="b" data-act="logout">خروج</button>`}
+
+function memberRow(m,withActs=true){
+  const s=status(m),d=diff(m.end);
+  const note=d<0?`انتهى من ${-d} يوم`:d===0?"ينتهي النهارده":`باقي ${d} يوم`;
+  const del=pendingDel===m.id;
+  return `<div class="row"><div class="grow"><b>${esc(m.name)}</b><div class="sub">${esc(m.phone)} · ${esc(plan(m.planId).name)} · ينتهي ${m.end} (${note})</div></div>
+  <span class="tag ${s}">${sLabel[s]}</span>
+  ${withActs?`<button class="b p" data-act="renew" data-id="${m.id}">تجديد</button><button class="b" data-act="in" data-id="${m.id}">حضور</button><button class="b" data-act="welcome" data-id="${m.id}">ترحيب</button><button class="b" data-act="edit" data-id="${m.id}">تعديل</button>${role==="mgr"?`<button class="b d" data-act="del" data-id="${m.id}">${del?"تأكيد الحذف؟":"حذف"}</button>`:""}`:""}</div>`;
+}
+
+function monthRevenue(){const p=today().slice(0,7);return db.payments.filter(x=>x.date.startsWith(p)).reduce((a,x)=>a+x.amount,0)}
+
+function viewHome(){
+  const c={active:0,soon:0,expired:0};db.members.forEach(m=>c[status(m)]++);
+  const soon=db.members.filter(m=>status(m)==="soon").sort((a,b)=>a.end.localeCompare(b.end));
+  const todayIn=db.checkins.filter(x=>x.date===today());
+  return `<div class="grid">
+   <div class="stat"><b>${c.active+c.soon}</b><span>اشتراك ساري</span></div>
+   <div class="stat ${c.soon?"hot":""}"><b>${c.soon}</b><span>هينتهي خلال 7 أيام</span></div>
+   <div class="stat"><b>${c.expired}</b><span>اشتراك منتهي</span></div>
+   <div class="stat"><b>${todayIn.length}</b><span>حضور النهارده</span></div>
+   ${role==="mgr"?`<div class="stat"><b style="font-size:1.4rem;padding-top:6px">${money(monthRevenue())}</b><span>إيراد الشهر ده</span></div>`:""}</div>
+  <h2>محتاجين تجديد قريب</h2>
+  <div class="card">${soon.length?soon.map(m=>memberRow(m)).join(""):`<div class="empty">مفيش اشتراكات هتنتهي الأسبوع ده.</div>`}</div>
+  ${db.members.length?"":`<div class="empty"><p>لسه مفيش أعضاء. ضيف أول عضو من تبويب الأعضاء، أو جرّب بيانات تجريبية.</p><button class="b" data-act="demo">تحميل بيانات تجريبية</button></div>`}`;
+}
+
+function viewMembers(){
+  let list=db.members.filter(m=>(flt==="all"||status(m)===flt)&&(m.name+m.phone).toLowerCase().includes(q.toLowerCase()));
+  list.sort((a,b)=>a.end.localeCompare(b.end));
+  return `<div class="tools"><input id="q" placeholder="ابحث بالاسم أو رقم التليفون" value="${esc(q)}">
+  <select id="flt">${[["all","كل الحالات"],["active","نشط"],["soon","قارب على الانتهاء"],["expired","منتهي"]].map(([v,l])=>`<option value="${v}" ${v===flt?"selected":""}>${l}</option>`).join("")}</select>
+  <button class="b p" data-act="add">+ عضو جديد</button></div>
+  <div class="card">${list.length?list.map(m=>memberRow(m)).join(""):`<div class="empty">${db.members.length?"مفيش نتايج مطابقة.":"ضيف أول عضو بزر «عضو جديد»."}</div>`}</div>`;
+}
+
+function viewAtt(){
+  const t=db.checkins.filter(x=>x.date===today()).slice().reverse();
+  const hits=q?db.members.filter(m=>(m.name+m.phone).toLowerCase().includes(q.toLowerCase())).slice(0,6):[];
+  return `<div class="tools"><input id="q" placeholder="اكتب اسم العضو أو رقمه لتسجيل الحضور" value="${esc(q)}"></div>
+  ${hits.length?`<div class="card" style="margin-bottom:16px">${hits.map(m=>memberRow(m,false).replace("</div></div>",`</div><button class="b p" data-act="in" data-id="${m.id}">تسجيل حضور</button></div>`)).join("")}</div>`:""}
+  <h2>حضور النهارده (${t.length})</h2>
+  <div class="card">${t.length?t.map(x=>{const m=db.members.find(y=>y.id===x.mid);return `<div class="row"><b class="grow">${esc(m?m.name:"عضو محذوف")}</b><span class="sub">${x.time}</span></div>`}).join(""):`<div class="empty">لسه محدش سجّل حضور النهارده.</div>`}</div>`;
+}
+
+function viewPlans(){
+  return `<div class="card">${db.plans.map(p=>`<div class="inline"><input data-pf="name" data-id="${p.id}" value="${esc(p.name)}" aria-label="اسم الباقة"><input data-pf="days" data-id="${p.id}" type="number" min="1" value="${p.days}" aria-label="عدد الأيام"><input data-pf="price" data-id="${p.id}" type="number" min="0" value="${p.price}" aria-label="السعر"><button class="b d" data-act="delplan" data-id="${p.id}">حذف</button></div>`).join("")}</div>
+  <p class="sub">الاسم · عدد الأيام · السعر بالجنيه. التعديل بيتحفظ تلقائي ولا يغيّر اشتراكات الأعضاء الحالية.</p>
+  <button class="b p" data-act="addplan">+ باقة جديدة</button>`;
+}
+
+function viewPay(){
+  const l=db.payments.slice().reverse();
+  return `<div class="grid" style="margin-bottom:14px"><div class="stat"><b style="font-size:1.4rem">${money(monthRevenue())}</b><span>إيراد الشهر ده</span></div><div class="stat"><b style="font-size:1.4rem">${money(db.payments.reduce((a,x)=>a+x.amount,0))}</b><span>إجمالي الإيرادات</span></div></div>
+  <div class="card">${l.length?l.map(x=>`<div class="row"><div class="grow"><b>${esc(x.name)}</b><div class="sub">${esc(x.plan)} · ${x.date}</div></div><b>${money(x.amount)}</b></div>`).join(""):`<div class="empty">مفيش مدفوعات متسجلة لسه.</div>`}</div>`;
+}
+
+function render(){
+  if(!auth||!role){authScreen();return}
+  if(!ALLOWED[role].includes(tab))tab="home";
+  renderNav();
+  const v={home:viewHome,members:viewMembers,att:viewAtt,plans:viewPlans,pay:viewPay,users:viewUsers}[tab]();
+  const f=document.activeElement&&document.activeElement.id==="q";
+  $("#main").innerHTML=v;
+  if(f){const i=$("#q");i.focus();i.setSelectionRange(i.value.length,i.value.length)}
+}
+
+function openForm(id){
+  const m=id?db.members.find(x=>x.id===id):null;
+  $("#dlgBody").innerHTML=`<h2 style="margin-top:0">${m?"تعديل عضو":"عضو جديد"}</h2>
+  <label for="fn">الاسم</label><input id="fn" value="${esc(m?.name)}">
+  <label for="fp">رقم التليفون</label><input id="fp" inputmode="tel" value="${esc(m?.phone)}">
+  <label for="fl">الباقة</label><select id="fl">${db.plans.map(p=>`<option value="${p.id}" ${m&&m.planId===p.id?"selected":""}>${esc(p.name)} (${money(p.price)})</option>`).join("")}</select>
+  ${m?"":`<label for="fs">تاريخ البداية</label><input id="fs" type="date" value="${today()}">`}
+  <div class="acts"><button class="b p" data-act="saveM" data-id="${id||""}">حفظ</button><button class="b" data-act="close">إلغاء</button></div>
+  <p class="sub" id="err" style="color:var(--bad)"></p>`;
+  $("#dlg").showModal();
+}
+
+function welcomeText(m){const p=plan(m.planId);return `أهلاً وسهلاً ${m.name} 💪\nنورتنا في الجيم! تم تفعيل اشتراكك (${p.name}) وهو ساري لحد ${m.end}.\nمتنساش تسجّل حضورك عند الدخول، ولو محتاج أي مساعدة فريقنا في خدمتك.\nنتمنى لك رحلة لياقة ممتعة 🏋️`}
+function waLink(m,t){let n=m.phone.replace(/\D/g,"");if(n.startsWith("0"))n="20"+n.slice(1);return "https://wa.me/"+n+"?text="+encodeURIComponent(t)}
+function openWelcome(id){
+  const m=db.members.find(x=>x.id===id);if(!m)return;const t=welcomeText(m);
+  $("#dlgBody").innerHTML=`<h2 style="margin-top:0">رسالة ترحيب</h2><p class="sub">للعضو: ${esc(m.name)} · ${esc(m.phone)}. تقدر تعدّل النص قبل الإرسال.</p><textarea id="wt" rows="7">${esc(t)}</textarea><div class="acts"><a class="b" id="wa" target="_blank" rel="noopener" style="background:var(--primary);color:var(--on-primary);text-decoration:none" href="${esc(waLink(m,t))}">إرسال واتساب</a><button class="b" data-act="copyMsg">نسخ الرسالة</button><button class="b" data-act="close">إغلاق</button></div>`;
+  $("#wt").addEventListener("input",e=>{$("#wa").href=waLink(m,e.target.value)});
+  $("#dlg").showModal();
+}
+async function h(p){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("gym:"+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return "p:"+p}}
+const saveAuth=()=>{try{localStorage.setItem("gym-auth",JSON.stringify(auth))}catch(e){}};
+const setRole=()=>{try{role?sessionStorage.setItem("gym-role",role):sessionStorage.removeItem("gym-role")}catch(e){}};
+function authScreen(){
+  $("#nav").innerHTML="";$("#who").innerHTML="";$("#today").textContent="";
+  const box=c=>`<div class="card" style="max-width:380px;margin:30px auto;padding:20px">${c}<p class="sub" id="aerr" style="color:var(--bad)"></p></div>`;
+  $("#main").innerHTML=!auth?box(`<h2 style="margin-top:0">إعداد الأرقام السرية</h2><p class="sub">اختار رقم سري لكل دور. إنت هتدخل كمدير بعد الحفظ.</p><label for="pm">رقم المدير</label><input id="pm" type="password" inputmode="numeric" autocomplete="off"><label for="pe">رقم الموظف</label><input id="pe" type="password" inputmode="numeric" autocomplete="off"><div class="acts"><button class="b p" data-act="setup">حفظ وبدء الاستخدام</button></div>`):box(`<h2 style="margin-top:0">تسجيل الدخول</h2><label for="lr">الدور</label><select id="lr"><option value="emp">موظف</option><option value="mgr">مدير</option></select><label for="lp">الرقم السري</label><input id="lp" type="password" inputmode="numeric" autocomplete="off"><div class="acts"><button class="b p" data-act="login">دخول</button></div>`);
+}
+function authAct(a){
+  if(a==="setup"){const m=$("#pm").value.trim(),e=$("#pe").value.trim();if(m.length<4||e.length<4||m===e){$("#aerr").textContent="اكتب رقم سري لكل دور (4 خانات على الأقل) ويكونوا مختلفين.";return true}
+    Promise.all([h(m),h(e)]).then(([x,y])=>{auth={mgr:x,emp:y};saveAuth();role="mgr";setRole();render()});return true}
+  if(a==="login"){const r=$("#lr").value;h($("#lp").value).then(x=>{if(x===auth[r]){role=r;setRole();tab="home";render()}else $("#aerr").textContent="الرقم السري غلط."});return true}
+  if(a==="logout"){role=null;setRole();tab="home";render();return true}
+  if(a==="savePins"){const m=$("#nm").value.trim(),e=$("#ne").value.trim();
+    if(!m&&!e){toast("اكتب رقم سري جديد");return true}
+    if((m&&m.length<4)||(e&&e.length<4)){toast("الرقم لازم يكون 4 خانات على الأقل");return true}
+    Promise.all([m?h(m):auth.mgr,e?h(e):auth.emp]).then(([x,y])=>{if(x===y){toast("لازم رقم المدير والموظف يختلفوا");return}auth={mgr:x,emp:y};saveAuth();$("#nm").value="";$("#ne").value="";toast("تم تغيير الرقم السري")});return true}
+  return false}
+function viewUsers(){
+  return `<div class="card" style="padding:16px;max-width:420px"><b>تغيير الأرقام السرية</b><p class="sub">سيب الخانة فاضية لو مش عايز تغيّر رقم الدور ده.</p><label for="nm">رقم سري جديد للمدير</label><input id="nm" type="password" inputmode="numeric" autocomplete="off"><label for="ne">رقم سري جديد للموظف</label><input id="ne" type="password" inputmode="numeric" autocomplete="off"><div class="acts"><button class="b p" data-act="savePins">حفظ</button></div></div>
+  <h2>صلاحيات كل دور</h2><div class="card"><div class="row"><b class="grow">المدير</b><span class="sub">كل حاجة: الحذف، الباقات والأسعار، المدفوعات والإيرادات، الأرقام السرية</span></div><div class="row"><b class="grow">الموظف</b><span class="sub">إضافة وتعديل الأعضاء، التجديد، الحضور، رسالة الترحيب</span></div></div>`}
+function pay(m,p,date){db.payments.push({id:uid(),mid:m.id,name:m.name,plan:p.name,amount:p.price,date})}
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tab],[data-act]");if(!t)return;
+  if(t.dataset.tab){tab=t.dataset.tab;q="";pendingDel=null;render();return}
+  const a=t.dataset.act,id=t.dataset.id;
+  if(a!=="del")pendingDel=null;
+  if(["del","delplan","addplan","demo","savePins"].includes(a)&&role!=="mgr"){toast("الصلاحية دي للمدير فقط");return}
+  if(authAct(a))return;
+  if(a==="add")openForm();
+  else if(a==="edit")openForm(id);
+  else if(a==="close")$("#dlg").close();
+  else if(a==="welcome")openWelcome(id);
+  else if(a==="copyMsg"){const ta=$("#wt");const ok=()=>toast("تم نسخ الرسالة");const fb=()=>{ta.select();try{document.execCommand("copy");ok()}catch(x){toast("انسخ النص يدوياً")}};try{navigator.clipboard.writeText(ta.value).then(ok,fb)}catch(x){fb()}}
+  else if(a==="saveM"){
+    const name=$("#fn").value.trim(),phone=$("#fp").value.trim();
+    if(!name||!phone){$("#err").textContent="اكتب الاسم ورقم التليفون.";return}
+    let newId=null;
+    if(id){const m=db.members.find(x=>x.id===id);Object.assign(m,{name,phone,planId:$("#fl").value})}
+    else{const p=plan($("#fl").value),s=$("#fs").value||today();const m={id:uid(),name,phone,planId:p.id,start:s,end:addDays(s,p.days)};db.members.push(m);pay(m,p,today());newId=m.id}
+    save();$("#dlg").close();toast("تم الحفظ");render();if(newId)openWelcome(newId);
+  }
+  else if(a==="renew"){
+    const m=db.members.find(x=>x.id===id),p=plan(m.planId);
+    const s=diff(m.end)>=0?m.end:today();m.start=s;m.end=addDays(s,p.days);pay(m,p,today());save();toast(`تم تجديد اشتراك ${m.name}`);render();
+  }
+  else if(a==="in"){
+    const m=db.members.find(x=>x.id===id);
+    if(status(m)==="expired"){toast("اشتراك العضو منتهي، جدّده الأول");return}
+    if(db.checkins.some(x=>x.mid===id&&x.date===today())){toast("الحضور متسجل النهارده بالفعل");return}
+    db.checkins.push({mid:id,date:today(),time:new Date().toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})});save();toast(`أهلاً ${m.name}`);render();
+  }
+  else if(a==="del"){
+    if(pendingDel===id){db.members=db.members.filter(x=>x.id!==id);pendingDel=null;save();toast("تم الحذف")}else pendingDel=id;
+    render();
+  }
+  else if(a==="addplan"){db.plans.push({id:uid(),name:"باقة جديدة",days:30,price:0});save();render()}
+  else if(a==="delplan"){
+    if(db.members.some(m=>m.planId===id)){toast("الباقة مستخدمة عند أعضاء، مينفعش تتحذف");return}
+    if(db.plans.length<2){toast("لازم تفضل باقة واحدة على الأقل");return}
+    db.plans=db.plans.filter(p=>p.id!==id);save();render();
+  }
+  else if(a==="demo"){
+    const names=[["محمد علي","01012345678",0,-20],["سارة حسن","01123456789",1,-85],["أحمد كمال","01234567890",0,-27],["منى سمير","01098765432",2,-100],["عمر خالد","01555555555",0,-40]];
+    names.forEach(([n,ph,pi,off])=>{const p=db.plans[pi],s=addDays(today(),off);const m={id:uid(),name:n,phone:ph,planId:p.id,start:s,end:addDays(s,p.days)};db.members.push(m);pay(m,p,s)});
+    save();toast("تم تحميل بيانات تجريبية");render();
+  }
+});
+document.addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="q"){q=t.value;render()}
+  else if(t.dataset.pf){const p=db.plans.find(x=>x.id===t.dataset.id);const k=t.dataset.pf;p[k]=k==="name"?t.value:Math.max(0,Number(t.value)||0);if(k==="days"&&p.days<1)p.days=1;save()}
+});
+document.addEventListener("change",e=>{if(e.target.id==="flt"){flt=e.target.value;render()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.id==="lp"||e.target.id==="pe")){const b=document.querySelector("[data-act=login],[data-act=setup]");if(b)b.click()}});
+render();
+</script>
+</body>
+</html>
